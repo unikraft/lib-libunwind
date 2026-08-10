@@ -4,3 +4,32 @@ menuconfig LIBUNWIND
 	select LIBCXXABI
 	select LIBCOMPILER_RT
     default n
+
+if LIBUNWIND
+
+choice
+	prompt "Version"
+	default LIBUNWIND_RELEASE1406
+	help
+		Select the version of the upstream libunwind
+		sources that will be downloaded.
+		Please note that you should run `make properclean`
+		whenever you change the version.
+		If lib-libcxx is part of the build, the version
+		follows the libcxx version.
+
+config LIBUNWIND_RELEASE1406
+	bool "Release 14.0.6"
+	depends on !LIBCXX_RELEASE2118
+	help
+		An official release from the LLVM project.
+
+config LIBUNWIND_RELEASE2118
+	bool "Release 21.1.8"
+	depends on !LIBCXX_RELEASE1406
+	help
+		An official release from the LLVM project.
+
+endchoice
+
+endif
